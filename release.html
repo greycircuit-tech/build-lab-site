@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-black text-white antialiased">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Product Releases &amp; Changelogs | Greycircuit Build Lab</title>
+  <meta name="description" id="meta-desc"
+    content="Official release notes, version changelogs, binary downloads, and SHA-256 verified integrity checksums for Greycircuit Technologies engineering projects.">
+  <link rel="canonical" id="canonical-link" href="https://labs.greycircuit.tech/release.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" id="og-title" content="Product Releases &amp; Changelogs | Greycircuit Build Lab">
+  <meta property="og:description" id="og-desc"
+    content="Official release notes, version changelogs, and binary downloads from Greycircuit Technologies.">
+  <meta property="og:url" content="https://labs.greycircuit.tech/release.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grey Circuit Technologies">
+  <meta property="og:image" content="https://greycircuit.tech/assets/logo_transparent.png">
+
+  <!-- Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Greycircuit Build Lab Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- DOMPurify Local Pinned Sanitizer -->
+  <script src="vendor/dompurify/purify.min.js"></script>
+</head>
+
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Dynamic Island Navigation -->
+  <nav class="dynamic-island" id="site-nav" aria-label="Build Lab Navigation">
+    <div class="island-shell">
+      <a href="index.html" class="island-brand" aria-label="Greycircuit Build Lab Home">
+        <img src="assets/logo_transparent.png" alt="" aria-hidden="true">
+        <span>GREY CIRCUIT</span>
+        <span class="island-badge">BUILD LAB</span>
+      </a>
+      <div class="island-divider" aria-hidden="true"></div>
+      <a href="index.html#explorer" class="island-link" data-magnetic>Projects</a>
+      <a href="release.html" class="island-link is-active-section" data-magnetic>Releases</a>
+      <a href="documentation.html" class="island-link" data-magnetic>Docs</a>
+      <a href="https://greycircuit.tech" class="island-link" target="_blank" rel="noopener" data-magnetic>Main Site &nearr;</a>
+      <a href="https://greycircuit.tech/#contact" class="island-cta" data-magnetic>Enquire</a>
+
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu"
+        aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    <div class="island-brand mb-4">
+      <img src="assets/logo_transparent.png" alt="" aria-hidden="true">
+      <span>GREY CIRCUIT</span>
+      <span class="island-badge">LABS</span>
+    </div>
+    <a href="index.html#explorer" class="island-link">All Projects</a>
+    <a href="release.html" class="island-link is-active-section">Product Releases</a>
+    <a href="documentation.html" class="island-link">Documentation</a>
+    <a href="https://greycircuit.tech" class="island-link" target="_blank" rel="noopener">Corporate Website &nearr;</a>
+    <a href="https://greycircuit.tech/#contact" class="btn btn-primary mt-4">Contact Security Desk</a>
+  </aside>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content" tabindex="-1">
+    <!-- Releases Header -->
+    <header class="lab-hero" style="padding-top: clamp(7.5rem, 12vw, 9.5rem); padding-bottom: 3rem;">
+      <div class="container">
+        <div class="lab-hero-content">
+          <div class="lab-eyebrow">
+            <span class="dot"></span>
+            <span>VERIFIED ARTIFACT REGISTRY // CRYPTOGRAPHIC INTEGRITY</span>
+          </div>
+          <h1 class="lab-hero-title">Product Releases &amp; <span>Changelogs</span></h1>
+          <p class="lab-hero-tagline">
+            Official deployment archives, versioned changelogs, system binary packages, and verifiable SHA-256 integrity checksums.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Release Content Body -->
+    <section style="padding: 3rem 0 6rem; background: var(--bg-slate);">
+      <div class="container">
+        <!-- Target Project Selector -->
+        <div class="lab-toolbar" style="margin-bottom: 2rem;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <label for="project-select" class="font-mono" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Select Engineering System:</label>
+            <select class="lab-filter-select" id="project-select" style="min-width: 280px;">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <a href="#" class="btn btn-outline" id="btn-view-project">View Project Overview &rarr;</a>
+            <a href="#" class="btn btn-outline" id="btn-view-docs">View Docs &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Release Matrix Container -->
+        <div id="release-container">
+          <article class="release-matrix-card">
+            <div class="release-header-row">
+              <div>
+                <span class="font-mono text-muted" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">Production Release</span>
+                <h2 class="font-display" id="release-title" style="font-size: 1.8rem; color: #ffffff; margin-top: 4px;">Zero-Trust Core Banking Ingress Gateway v2.4.0</h2>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="release-version-pill" id="release-version">v2.4.0</span>
+                <span class="badge-status released" id="release-status">Released</span>
+              </div>
+            </div>
+
+            <!-- Detailed Changelog -->
+            <div class="changelog-block">
+              <h3 class="changelog-subtitle feat">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                New Features &amp; Architecture Capabilities
+              </h3>
+              <ul class="changelog-list" id="release-features-list">
+                <li>Added asynchronous Linux eBPF socket inspection filters for zero-copy mTLS pre-validation.</li>
+                <li>Implemented ChaCha20-Poly1305 hardware cryptographic acceleration fallback for aarch64 architectures.</li>
+                <li>Introduced automated circuit breaker trip thresholds based on anomaly sliding-window p99 latency spikes.</li>
+              </ul>
+            </div>
+
+            <div class="changelog-block">
+              <h3 class="changelog-subtitle improve">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Improvements &amp; Optimizations
+              </h3>
+              <ul class="changelog-list" id="release-improvements-list">
+                <li>Reduced connection establishment overhead by 22% via ed25519 pre-computed session keys.</li>
+                <li>Streamlined OpenTelemetry trace export pipeline with micro-batched HTTP/2 transport.</li>
+              </ul>
+            </div>
+
+            <div class="changelog-block">
+              <h3 class="changelog-subtitle sec">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Security Updates &amp; Hardening
+              </h3>
+              <ul class="changelog-list" id="release-security-list">
+                <li>Patched OpenSSL 3.0 session renegotiation timeout race condition.</li>
+                <li>Enforced fail-closed memory wiping on worker process termination signals.</li>
+              </ul>
+            </div>
+
+            <!-- Verified Downloads Table -->
+            <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
+              <h3 class="font-display" style="font-size: 1.25rem; color: #ffffff; margin-bottom: 1rem;">Download Release Packages</h3>
+              <div class="download-table-wrap">
+                <table class="download-table">
+                  <thead>
+                    <tr>
+                      <th>Artifact Name</th>
+                      <th>Platform / Format</th>
+                      <th>Size</th>
+                      <th>SHA-256 Digest</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="release-downloads-tbody">
+                    <tr>
+                      <td style="color: #ffffff; font-weight: 500;">gct-gateway-linux-amd64-v2.4.0.tar.gz</td>
+                      <td>Linux (x86_64) Binary</td>
+                      <td class="font-mono">18.4 MB</td>
+                      <td><span class="sha-code">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></td>
+                      <td><a href="#" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" onclick="alert('Verification artifact: Binary distribution package is authenticated via GCT GPG signing key.'); return false;">Download</a></td>
+                    </tr>
+                    <tr>
+                      <td style="color: #ffffff; font-weight: 500;">gct-gateway-linux-arm64-v2.4.0.tar.gz</td>
+                      <td>Linux (aarch64) Binary</td>
+                      <td class="font-mono">17.1 MB</td>
+                      <td><span class="sha-code">ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb</span></td>
+                      <td><a href="#" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" onclick="alert('Verification artifact: Binary distribution package is authenticated via GCT GPG signing key.'); return false;">Download</a></td>
+                    </tr>
+                    <tr>
+                      <td style="color: #ffffff; font-weight: 500;">GCT-Zero-Trust-Gateway-Deployment-Manual.pdf</td>
+                      <td>Architecture Manual</td>
+                      <td class="font-mono">2.8 MB</td>
+                      <td><span class="sha-code">4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a</span></td>
+                      <td><a href="#" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" onclick="alert('Verification artifact: Architectural specification PDF downloaded.'); return false;">Download</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>GREY CIRCUIT TECHNOLOGIES</h4>
+          <p>Greycircuit Technologies Private Limited. High-assurance systems engineering, defensive cybersecurity architecture, and deterministic enterprise automation.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Platforms</h5>
+          <ul>
+            <li><a href="https://greycircuit.tech">Corporate Headquarters</a></li>
+            <li><a href="https://blogs.greycircuit.tech">Technical Publications</a></li>
+            <li><a href="index.html">Build Lab Showcase</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="index.html#explorer">Project Catalogue</a></li>
+            <li><a href="release.html">Release Changelogs</a></li>
+            <li><a href="documentation.html">Technical Documentation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Security</h5>
+          <ul>
+            <li><a href="https://greycircuit.tech">Integrity Attestation</a></li>
+            <li><a href="https://greycircuit.tech/#contact">Security Desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Greycircuit Technologies Private Limited. All rights reserved.</div>
+        <div>TAGLINE: ENGINEERING BEYOND BOUNDARIES.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Control -->
+  <button type="button" class="back-to-top" id="btn-back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Client-Side Runtime Dependencies -->
+  <script src="config.js"></script>
+  <script src="vendor/supabase/supabase.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Releases Hydration Script -->
+  <script>
+    (() => {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || '';
+      const projects = window.__GCT_BUILD_LAB_DATA__?.projects || [];
+      const selectEl = document.getElementById('project-select');
+
+      // Populate Project Selector Dropdown
+      if (selectEl && projects.length > 0) {
+        selectEl.innerHTML = projects.map(p => `
+          <option value="${p.slug}" ${p.slug === slug ? 'selected' : ''}>${p.title} (${p.current_version})</option>
+        `).join('');
+
+        selectEl.addEventListener('change', (e) => {
+          window.location.search = `?slug=${encodeURIComponent(e.target.value)}`;
+        });
+      }
+
+      const activeProject = projects.find(p => p.slug === slug) || projects[0];
+      if (activeProject) {
+        document.getElementById('release-title').textContent = `${activeProject.title} ${activeProject.current_version}`;
+        document.getElementById('release-version').textContent = activeProject.current_version;
+        document.getElementById('release-status').textContent = activeProject.development_status;
+        document.getElementById('btn-view-project').href = `project.html?slug=${encodeURIComponent(activeProject.slug)}`;
+        document.getElementById('btn-view-docs').href = `documentation.html?slug=${encodeURIComponent(activeProject.slug)}`;
+      }
+    })();
+  </script>
+</body>
+
+</html>

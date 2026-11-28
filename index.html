@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-black text-white antialiased">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greycircuit Build Lab | Engineering Beyond Boundaries</title>
+  <meta name="description"
+    content="Dedicated engineering project publishing and product showcase platform for cybersecurity tools, intelligent automation, AI agentic systems, and high-assurance infrastructure engineered by Greycircuit Technologies.">
+  <link rel="canonical" href="https://labs.greycircuit.tech/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:title" content="Greycircuit Build Lab | Engineering Beyond Boundaries">
+  <meta property="og:description"
+    content="Explore cybersecurity tools, intelligent automation, AI systems, and software products engineered by Greycircuit Technologies.">
+  <meta property="og:url" content="https://labs.greycircuit.tech/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grey Circuit Technologies">
+  <meta property="og:image" content="https://greycircuit.tech/assets/logo_transparent.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Greycircuit Build Lab | Engineering Beyond Boundaries">
+  <meta name="twitter:description"
+    content="Explore cybersecurity tools, intelligent automation, AI systems, and software products engineered by Greycircuit Technologies.">
+  <meta name="twitter:image" content="https://greycircuit.tech/assets/logo_transparent.png">
+
+  <!-- Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Greycircuit Build Lab Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Dynamic Island Navigation -->
+  <nav class="dynamic-island" id="site-nav" aria-label="Build Lab Navigation">
+    <div class="island-shell">
+      <a href="index.html" class="island-brand" aria-label="Greycircuit Build Lab Home">
+        <img src="assets/logo_transparent.png" alt="" aria-hidden="true">
+        <span>GREY CIRCUIT</span>
+        <span class="island-badge">BUILD LAB</span>
+      </a>
+      <div class="island-divider" aria-hidden="true"></div>
+      <a href="index.html#explorer" class="island-link is-active-section" data-magnetic>Projects</a>
+      <a href="release.html" class="island-link" data-magnetic>Releases</a>
+      <a href="documentation.html" class="island-link" data-magnetic>Docs</a>
+      <a href="https://greycircuit.tech" class="island-link" target="_blank" rel="noopener" data-magnetic>Main Site &nearr;</a>
+      <a href="https://greycircuit.tech/#contact" class="island-cta" data-magnetic>Enquire</a>
+
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu"
+        aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    <div class="island-brand mb-4">
+      <img src="assets/logo_transparent.png" alt="" aria-hidden="true">
+      <span>GREY CIRCUIT</span>
+      <span class="island-badge">LABS</span>
+    </div>
+    <a href="index.html#explorer" class="island-link is-active-section">Explore Projects</a>
+    <a href="release.html" class="island-link">Product Releases</a>
+    <a href="documentation.html" class="island-link">Technical Documentation</a>
+    <a href="https://greycircuit.tech" class="island-link" target="_blank" rel="noopener">Corporate Website &nearr;</a>
+    <a href="https://greycircuit.tech/#contact" class="btn btn-primary mt-4">Contact Security Desk</a>
+  </aside>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="lab-hero">
+      <div class="container">
+        <div class="lab-hero-content">
+          <div class="lab-eyebrow">
+            <span class="dot"></span>
+            <span>GREYCIRCUIT BUILD LAB // PRODUCTION SHOWCASE</span>
+          </div>
+          <h1 class="lab-hero-title">
+            Engineering ideas into<br><span>practical products.</span>
+          </h1>
+          <p class="lab-hero-tagline">
+            Explore cybersecurity tools, intelligent automation, AI systems, industrial solutions, and high-assurance
+            software applications engineered by Greycircuit Technologies.
+          </p>
+          <div class="lab-hero-actions">
+            <a href="#explorer" class="btn btn-primary" data-magnetic>Explore Projects</a>
+            <a href="release.html" class="btn btn-secondary" data-magnetic>Latest Releases</a>
+            <a href="documentation.html" class="btn btn-outline" data-magnetic>Technical Docs</a>
+          </div>
+
+          <!-- Key Metrics Stats Row -->
+          <div class="lab-stats-row">
+            <div class="lab-stat-card">
+              <div class="lab-stat-num" id="stat-total-projects">6</div>
+              <div class="lab-stat-label">Active Projects</div>
+            </div>
+            <div class="lab-stat-card">
+              <div class="lab-stat-num" id="stat-released-products">3</div>
+              <div class="lab-stat-label">Production Releases</div>
+            </div>
+            <div class="lab-stat-card">
+              <div class="lab-stat-num">6</div>
+              <div class="lab-stat-label">Engineering Domains</div>
+            </div>
+            <div class="lab-stat-card">
+              <div class="lab-stat-num">100%</div>
+              <div class="lab-stat-label">Verified Architecture</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain Categories Navigation Bar -->
+    <section class="categories-nav-section" aria-label="Project domains">
+      <div class="container">
+        <div class="domain-pills-bar" id="domain-pills-bar">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Explorer & Catalogue Section -->
+    <section class="explorer-section" id="explorer">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">ENGINEERING REPOSITORY</span>
+            <h2 class="section-title">Showcase &amp; Product Catalogue</h2>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="lab-toolbar">
+          <div class="lab-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="lab-search-input" id="lab-search-input"
+              placeholder="Search tools, architectures, technologies (e.g. eBPF, Rust, Modbus)..." autocomplete="off">
+          </div>
+
+          <div class="lab-filters-row">
+            <select class="lab-filter-select" id="filter-status" aria-label="Filter by lifecycle status">
+              <option value="all">All Lifecycle Statuses</option>
+              <option value="released">Released</option>
+              <option value="beta">Beta</option>
+              <option value="in-development">In Development</option>
+              <option value="concept">Concept / Research</option>
+            </select>
+
+            <select class="lab-filter-select" id="filter-commercial" aria-label="Filter by availability">
+              <option value="all">All Availability Tiers</option>
+              <option value="open-source">Open-Source / Community</option>
+              <option value="commercial">Commercial / Enterprise</option>
+            </select>
+
+            <select class="lab-filter-select" id="filter-sort" aria-label="Sort projects">
+              <option value="featured">Featured First</option>
+              <option value="newest">Newest Releases</option>
+              <option value="name">Alphabetical</option>
+            </select>
+
+            <button type="button" class="btn-reset-filters" id="btn-reset-filters">Reset</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state-box" id="empty-state" style="display: none;">
+          <h3>No matching engineering projects found</h3>
+          <p>Try clearing your search query or selecting a different domain category.</p>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('btn-reset-filters').click();">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercial Callout Section -->
+    <section class="lab-cta-section">
+      <div class="container">
+        <div class="lab-cta-card">
+          <h2>Deploy or License GCT Engineered Solutions</h2>
+          <p>
+            From custom zero-trust gateway deployments to tailored industrial firewalls and compliance pipelines, our systems are built for high-stakes mission-critical environments.
+          </p>
+          <a href="https://greycircuit.tech/#contact" class="btn btn-primary" target="_blank" rel="noopener">Contact Engineering Desk &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>GREY CIRCUIT TECHNOLOGIES</h4>
+          <p>Greycircuit Technologies Private Limited. High-assurance systems engineering, defensive cybersecurity architecture, and deterministic enterprise automation.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Platforms</h5>
+          <ul>
+            <li><a href="https://greycircuit.tech">Corporate Headquarters</a></li>
+            <li><a href="https://blogs.greycircuit.tech">Technical Publications</a></li>
+            <li><a href="https://labs.greycircuit.tech">Build Lab Showcase</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Engineering</h5>
+          <ul>
+            <li><a href="#explorer">Cybersecurity Tools</a></li>
+            <li><a href="#explorer">AI Agentic Systems</a></li>
+            <li><a href="#explorer">Industrial OT &amp; IoT</a></li>
+            <li><a href="release.html">Release Changelogs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Compliance</h5>
+          <ul>
+            <li><a href="https://greycircuit.tech">Zero-Trust Whitepaper</a></li>
+            <li><a href="https://greycircuit.tech">DPDP Act Compliance</a></li>
+            <li><a href="https://greycircuit.tech/#contact">Security Desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Greycircuit Technologies Private Limited. All rights reserved.</div>
+        <div>TAGLINE: ENGINEERING BEYOND BOUNDARIES.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Control -->
+  <button type="button" class="back-to-top" id="btn-back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Client-Side Runtime Dependencies -->
+  <script src="config.js"></script>
+  <script src="vendor/supabase/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

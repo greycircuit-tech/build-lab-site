@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment & Credentials (Defensive)
+.env*
+!config.js
+*.pem
+*.key
+*.cert
+*.log
+
+# Dependencies & Build Artefacts
+node_modules/
+dist/
+tmp/
+.cache/
