@@ -513,7 +513,7 @@
 
         return `
           <article class="project-card ${p.is_featured ? 'is-featured' : ''}">
-            <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="project-card-cover" aria-label="View project ${p.title}">
+            <a href="documentation.html?slug=${encodeURIComponent(p.slug)}" class="project-card-cover" aria-label="View documentation for ${p.title}">
               <img src="${coverSrc}" alt="${p.title}" loading="lazy" onerror="this.src='assets/logo_transparent.png'; this.style.objectFit='contain'; this.style.padding='40px';">
               <div class="project-card-badges">
                 <div style="display: flex; align-items: center; gap: 4px;">
@@ -526,7 +526,7 @@
             <div class="project-card-body">
               <span class="project-card-category">${p.category_name || 'Engineering Solution'}</span>
               <h3 class="project-card-title">
-                <a href="project.html?slug=${encodeURIComponent(p.slug)}">${p.title}</a>
+                <a href="documentation.html?slug=${encodeURIComponent(p.slug)}">${p.title}</a>
               </h3>
               <p class="project-card-desc">${p.short_description || p.tagline || ''}</p>
               
@@ -536,9 +536,9 @@
               </div>
 
               <div class="project-card-footer">
-                <span class="card-version-tag font-mono">${p.current_version || 'v1.0.0'}</span>
-                <a href="project.html?slug=${encodeURIComponent(p.slug)}" class="card-view-link">
-                  Explore Spec &rarr;
+                <a href="release.html?slug=${encodeURIComponent(p.slug)}" class="card-version-tag font-mono" title="View release history" style="text-decoration: none;">${p.current_version || 'v1.0.0'}</a>
+                <a href="documentation.html?slug=${encodeURIComponent(p.slug)}" class="card-view-link">
+                  Documentation &rarr;
                 </a>
               </div>
             </div>

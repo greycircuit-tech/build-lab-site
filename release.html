@@ -109,7 +109,7 @@
             </select>
           </div>
           <div style="display: flex; gap: 10px;">
-            <a href="#" class="btn btn-outline" id="btn-view-project">View Project Overview &rarr;</a>
+            <a href="index.html" class="btn btn-outline" id="btn-view-catalogue">&larr; Project Directory</a>
             <a href="#" class="btn btn-outline" id="btn-view-docs">View Docs &rarr;</a>
           </div>
         </div>
@@ -287,7 +287,6 @@
         document.getElementById('release-title').textContent = `${activeProject.title} ${activeProject.current_version}`;
         document.getElementById('release-version').textContent = activeProject.current_version;
         document.getElementById('release-status').textContent = activeProject.development_status;
-        document.getElementById('btn-view-project').href = `project.html?slug=${encodeURIComponent(activeProject.slug)}`;
         document.getElementById('btn-view-docs').href = `documentation.html?slug=${encodeURIComponent(activeProject.slug)}`;
       }
     })();

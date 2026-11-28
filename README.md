@@ -11,7 +11,6 @@ Build Lab serves as the public engineering portfolio and systems showcase for Gr
 ## Structure
 
 - `index.html` — Build Lab engineering catalogue and directory
-- `project.html` — Deep-dive system architecture, benchmarks, and telemetry specifications
 - `release.html` — Release changelogs and software distribution ledger
 - `documentation.html` — Technical manuals and API integration guides
 - `config.js` — Public client configuration (safe anonymous access only)

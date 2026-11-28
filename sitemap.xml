@@ -6,11 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://labs.greycircuit.tech/project.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://labs.greycircuit.tech/release.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
