@@ -314,11 +314,22 @@ gct-gateway --version</code></pre>
         });
       }
 
-      const activeProject = projects.find(p => p.slug === slug) || projects[0];
+      const activeProject = projects.find(p => p.slug === slug) || (slug ? null : projects[0]);
       if (activeProject) {
         document.title = `${activeProject.title} Documentation | Greycircuit Build Lab`;
         document.getElementById('doc-breadcrumb-system').textContent = activeProject.title;
         document.getElementById('doc-system-name').textContent = activeProject.title;
+      } else if (!slug || projects.length === 0) {
+        const body = document.querySelector('.docs-content-body');
+        if (body) {
+          body.innerHTML = `
+            <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin-top: 2rem;">
+              <h2 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Build Lab Documentation</h2>
+              <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Technical documentation is published alongside verified engineering releases. Explore active projects in the catalogue.</p>
+              <a href="index.html" class="btn btn-secondary font-mono" style="font-size: 12px; text-decoration: none; display: inline-block; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff;">← Back to Project Catalogue</a>
+            </div>
+          `;
+        }
       }
 
       // Scrollspy active state for TOC

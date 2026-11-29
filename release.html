@@ -282,12 +282,23 @@
         });
       }
 
-      const activeProject = projects.find(p => p.slug === slug) || projects[0];
+      const activeProject = projects.find(p => p.slug === slug) || (slug ? null : projects[0]);
       if (activeProject) {
         document.getElementById('release-title').textContent = `${activeProject.title} ${activeProject.current_version}`;
         document.getElementById('release-version').textContent = activeProject.current_version;
         document.getElementById('release-status').textContent = activeProject.development_status;
         document.getElementById('btn-view-docs').href = `documentation.html?slug=${encodeURIComponent(activeProject.slug)}`;
+      } else if (!slug || projects.length === 0) {
+        const layout = document.querySelector('.release-layout');
+        if (layout) {
+          layout.innerHTML = `
+            <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="grid-column: 1 / -1; padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin: 2rem auto; width: 100%; max-width: 800px;">
+              <h2 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Release Changelogs &amp; Artifacts</h2>
+              <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Version history, build artifacts, and cryptographic checksums will appear here as engineering projects are published.</p>
+              <a href="index.html" class="btn btn-secondary font-mono" style="font-size: 12px; text-decoration: none; display: inline-block; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff;">← Back to Project Catalogue</a>
+            </div>
+          `;
+        }
       }
     })();
   </script>
