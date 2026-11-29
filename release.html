@@ -105,105 +105,21 @@
           <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <label for="project-select" class="font-mono" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Select Engineering System:</label>
             <select class="lab-filter-select" id="project-select" style="min-width: 280px;">
-              <!-- Populated dynamically -->
+              <option value="">Loading systems...</option>
             </select>
           </div>
           <div style="display: flex; gap: 10px;">
             <a href="index.html" class="btn btn-outline" id="btn-view-catalogue">&larr; Project Directory</a>
-            <a href="#" class="btn btn-outline" id="btn-view-docs">View Docs &rarr;</a>
+            <a href="documentation.html" class="btn btn-outline" id="btn-view-docs">View Docs &rarr;</a>
           </div>
         </div>
 
         <!-- Release Matrix Container -->
         <div id="release-container">
-          <article class="release-matrix-card">
-            <div class="release-header-row">
-              <div>
-                <span class="font-mono text-muted" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">Production Release</span>
-                <h2 class="font-display" id="release-title" style="font-size: 1.8rem; color: #ffffff; margin-top: 4px;">Zero-Trust Core Banking Ingress Gateway v2.4.0</h2>
-              </div>
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <span class="release-version-pill" id="release-version">v2.4.0</span>
-                <span class="badge-status released" id="release-status">Released</span>
-              </div>
-            </div>
-
-            <!-- Detailed Changelog -->
-            <div class="changelog-block">
-              <h3 class="changelog-subtitle feat">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                New Features &amp; Architecture Capabilities
-              </h3>
-              <ul class="changelog-list" id="release-features-list">
-                <li>Added asynchronous Linux eBPF socket inspection filters for zero-copy mTLS pre-validation.</li>
-                <li>Implemented ChaCha20-Poly1305 hardware cryptographic acceleration fallback for aarch64 architectures.</li>
-                <li>Introduced automated circuit breaker trip thresholds based on anomaly sliding-window p99 latency spikes.</li>
-              </ul>
-            </div>
-
-            <div class="changelog-block">
-              <h3 class="changelog-subtitle improve">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                Improvements &amp; Optimizations
-              </h3>
-              <ul class="changelog-list" id="release-improvements-list">
-                <li>Reduced connection establishment overhead by 22% via ed25519 pre-computed session keys.</li>
-                <li>Streamlined OpenTelemetry trace export pipeline with micro-batched HTTP/2 transport.</li>
-              </ul>
-            </div>
-
-            <div class="changelog-block">
-              <h3 class="changelog-subtitle sec">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                Security Updates &amp; Hardening
-              </h3>
-              <ul class="changelog-list" id="release-security-list">
-                <li>Patched OpenSSL 3.0 session renegotiation timeout race condition.</li>
-                <li>Enforced fail-closed memory wiping on worker process termination signals.</li>
-              </ul>
-            </div>
-
-            <!-- Verified Downloads Table -->
-            <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
-              <h3 class="font-display" style="font-size: 1.25rem; color: #ffffff; margin-bottom: 1rem;">Download Release Packages</h3>
-              <div class="download-table-wrap">
-                <table class="download-table">
-                  <thead>
-                    <tr>
-                      <th>Artifact Name</th>
-                      <th>Platform / Format</th>
-                      <th>Size</th>
-                      <th>SHA-256 Digest</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody id="release-downloads-tbody">
-                    <tr>
-                      <td style="color: #ffffff; font-weight: 500;">gct-gateway-linux-amd64-v2.4.0.tar.gz</td>
-                      <td>Linux (x86_64) Binary</td>
-                      <td class="font-mono">18.4 MB</td>
-                      <td><span class="sha-code">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></td>
-                      <td><a href="#" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" onclick="alert('Verification artifact: Binary distribution package is authenticated via GCT GPG signing key.'); return false;">Download</a></td>
-                    </tr>
-                    <tr>
-                      <td style="color: #ffffff; font-weight: 500;">gct-gateway-linux-arm64-v2.4.0.tar.gz</td>
-                      <td>Linux (aarch64) Binary</td>
-                      <td class="font-mono">17.1 MB</td>
-                      <td><span class="sha-code">ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb</span></td>
-                      <td><a href="#" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" onclick="alert('Verification artifact: Binary distribution package is authenticated via GCT GPG signing key.'); return false;">Download</a></td>
-                    </tr>
-                    <tr>
-                      <td style="color: #ffffff; font-weight: 500;">GCT-Zero-Trust-Gateway-Deployment-Manual.pdf</td>
-                      <td>Architecture Manual</td>
-                      <td class="font-mono">2.8 MB</td>
-                      <td><span class="sha-code">4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a</span></td>
-                      <td><a href="#" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" onclick="alert('Verification artifact: Architectural specification PDF downloaded.'); return false;">Download</a></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
+          <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin: 2rem auto; width: 100%; max-width: 800px;">
+            <h2 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Release Changelogs &amp; Artifacts</h2>
+            <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Loading verified releases from Build Lab registry...</p>
+          </div>
         </div>
       </div>
     </section>
@@ -263,43 +179,140 @@
 
   <!-- Releases Hydration Script -->
   <script>
-    (() => {
+    (async () => {
       'use strict';
+
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const sanitize = (html) => window.DOMPurify ? window.DOMPurify.sanitize(html || '', {
+        ALLOWED_TAGS: ['p', 'h2', 'h3', 'h4', 'strong', 'em', 'code', 'pre', 'ul', 'ol', 'li', 'a', 'br'],
+        ALLOWED_ATTR: ['href', 'target', 'rel']
+      }) : esc(html || '');
 
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('slug') || '';
-      const projects = window.__GCT_BUILD_LAB_DATA__?.projects || [];
       const selectEl = document.getElementById('project-select');
+      const containerEl = document.getElementById('release-container');
+      const docsBtn = document.getElementById('btn-view-docs');
 
-      // Populate Project Selector Dropdown
-      if (selectEl && projects.length > 0) {
-        selectEl.innerHTML = projects.map(p => `
-          <option value="${p.slug}" ${p.slug === slug ? 'selected' : ''}>${p.title} (${p.current_version})</option>
-        `).join('');
-
-        selectEl.addEventListener('change', (e) => {
-          window.location.search = `?slug=${encodeURIComponent(e.target.value)}`;
-        });
+      const cfg = window.__GCT_CONFIG__ || {};
+      let projects = [];
+      if (cfg.supabaseUrl && cfg.anonKey) {
+        try {
+          const res = await fetch(`${cfg.supabaseUrl}/rest/v1/lab_projects?status=eq.published&visibility=eq.true&order=sort_order.asc,published_at.desc`, {
+            headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) projects = data;
+          }
+        } catch (err) {
+          console.warn('[Build Lab Releases] Project query failed:', err.message);
+        }
       }
 
-      const activeProject = projects.find(p => p.slug === slug) || (slug ? null : projects[0]);
-      if (activeProject) {
-        document.getElementById('release-title').textContent = `${activeProject.title} ${activeProject.current_version}`;
-        document.getElementById('release-version').textContent = activeProject.current_version;
-        document.getElementById('release-status').textContent = activeProject.development_status;
-        document.getElementById('btn-view-docs').href = `documentation.html?slug=${encodeURIComponent(activeProject.slug)}`;
-      } else if (!slug || projects.length === 0) {
-        const layout = document.querySelector('.release-layout');
-        if (layout) {
-          layout.innerHTML = `
-            <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="grid-column: 1 / -1; padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin: 2rem auto; width: 100%; max-width: 800px;">
+      if (selectEl) {
+        if (projects.length > 0) {
+          selectEl.innerHTML = projects.map(p => `<option value="${esc(p.slug)}" ${p.slug === slug ? 'selected' : ''}>${esc(p.title)} (${esc(p.current_version || 'v1.0.0')})</option>`).join('');
+          selectEl.addEventListener('change', (e) => {
+            window.location.search = `?slug=${encodeURIComponent(e.target.value)}`;
+          });
+        } else {
+          selectEl.innerHTML = '<option value="">No published systems</option>';
+          selectEl.disabled = true;
+        }
+      }
+
+      const activeProject = projects.find(p => p.slug === slug) || (!slug ? projects[0] : null);
+      if (!activeProject) {
+        if (containerEl) {
+          containerEl.innerHTML = `
+            <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin: 2rem auto; width: 100%; max-width: 800px;">
               <h2 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Release Changelogs &amp; Artifacts</h2>
               <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Version history, build artifacts, and cryptographic checksums will appear here as engineering projects are published.</p>
               <a href="index.html" class="btn btn-secondary font-mono" style="font-size: 12px; text-decoration: none; display: inline-block; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff;">← Back to Project Catalogue</a>
             </div>
           `;
         }
+        return;
       }
+
+      if (docsBtn) docsBtn.href = `documentation.html?slug=${encodeURIComponent(activeProject.slug)}`;
+      document.title = `${activeProject.title} Releases | Greycircuit Build Lab`;
+
+      let releases = [];
+      try {
+        const rRes = await fetch(`${cfg.supabaseUrl}/rest/v1/lab_releases?project_id=eq.${encodeURIComponent(activeProject.id)}&status=eq.published&order=release_date.desc`, {
+          headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` }
+        });
+        if (rRes.ok) {
+          const rData = await rRes.json();
+          if (Array.isArray(rData)) releases = rData;
+        }
+      } catch (err) {
+        console.warn('[Build Lab Releases] Release query failed:', err.message);
+      }
+
+      if (!containerEl) return;
+
+      if (releases.length === 0) {
+        containerEl.innerHTML = `
+          <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin: 2rem auto; width: 100%; max-width: 800px;">
+            <h2 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">${esc(activeProject.title)}</h2>
+            <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Current version ${esc(activeProject.current_version || 'v1.0.0')} (${esc(activeProject.development_status || 'Active')}). Detailed release artifact packages have not been published yet.</p>
+            <a href="documentation.html?slug=${encodeURIComponent(activeProject.slug)}" class="btn btn-secondary font-mono" style="font-size: 12px; text-decoration: none; display: inline-block; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff;">View Documentation &rarr;</a>
+          </div>
+        `;
+        return;
+      }
+
+      containerEl.innerHTML = releases.map(rel => {
+        const relDate = rel.release_date ? new Date(rel.release_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+        const pkgs = Array.isArray(rel.download_packages) ? rel.download_packages : [];
+        const renderList = (items, title, cls) => Array.isArray(items) && items.length > 0 ? `
+          <div class="changelog-block">
+            <h3 class="changelog-subtitle ${cls}">${esc(title)}</h3>
+            <ul class="changelog-list">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+          </div>
+        ` : '';
+        return `
+          <article class="release-matrix-card" style="margin-bottom: 2rem;">
+            <div class="release-header-row">
+              <div>
+                <span class="font-mono text-muted" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;">Production Release ${relDate ? '• ' + esc(relDate) : ''}</span>
+                <h2 class="font-display" style="font-size: 1.8rem; color: #ffffff; margin-top: 4px;">${esc(activeProject.title)} ${esc(rel.version)}</h2>
+                ${rel.title ? `<p class="text-muted" style="margin-top: 4px; font-size: 14px;">${esc(rel.title)}</p>` : ''}
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="release-version-pill">${esc(rel.version)}</span>
+                <span class="badge-status released">${esc(activeProject.development_status || 'Published')}</span>
+              </div>
+            </div>
+            ${rel.changelog_html ? `<div class="changelog-block" style="font-size: 14px; color: #d4d4d4;">${sanitize(rel.changelog_html)}</div>` : ''}
+            ${renderList(rel.new_features, 'New Features & Architecture Capabilities', 'feat')}
+            ${renderList(rel.improvements, 'Improvements & Optimizations', 'improve')}
+            ${renderList(rel.bug_fixes, 'Bug Fixes', 'improve')}
+            ${renderList(rel.security_patches, 'Security Updates & Hardening', 'sec')}
+            ${pkgs.length > 0 ? `
+              <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
+                <h3 class="font-display" style="font-size: 1.25rem; color: #ffffff; margin-bottom: 1rem;">Download Release Packages</h3>
+                <div class="download-table-wrap"><table class="download-table">
+                  <thead><tr><th>Artifact Name</th><th>Platform</th><th>Size</th><th>SHA-256 Digest</th><th>Action</th></tr></thead>
+                  <tbody>${pkgs.map(pk => {
+                    const safeUrl = /^https:\/\//i.test(String(pk.url || '')) ? pk.url : '#';
+                    return `<tr>
+                      <td style="color: #ffffff; font-weight: 500;">${esc(pk.filename || pk.name || 'Artifact')}</td>
+                      <td>${esc(pk.platform || 'Cross-Platform')}</td>
+                      <td class="font-mono">${esc(pk.size || '—')}</td>
+                      <td><span class="sha-code">${esc(pk.sha256 || '—')}</span></td>
+                      <td>${safeUrl !== '#' ? `<a href="${esc(safeUrl)}" class="btn btn-outline" style="padding: 4px 12px; font-size: 10px;" target="_blank" rel="noopener noreferrer">Download</a>` : '<span class="text-muted font-mono" style="font-size: 11px;">Unavailable</span>'}</td>
+                    </tr>`;
+                  }).join('')}</tbody>
+                </table></div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
     })();
   </script>
 </body>

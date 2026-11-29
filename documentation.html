@@ -84,159 +84,30 @@
     <div class="container">
       <div class="docs-layout">
         <!-- Left Sidebar Navigation -->
-        <aside class="docs-sidebar-nav" aria-label="Documentation navigation">
+        <aside class="docs-sidebar-nav" id="docs-sidebar-nav" aria-label="Documentation navigation">
           <div style="margin-bottom: 1.5rem;">
             <label for="docs-project-picker" class="font-mono text-muted" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 6px;">Select Project</label>
             <select class="lab-filter-select" id="docs-project-picker" style="width: 100%;">
-              <!-- Populated dynamically -->
+              <option value="">Loading systems...</option>
             </select>
           </div>
-
-          <div class="docs-nav-group-title">01 // Foundations</div>
-          <a href="#getting-started" class="docs-nav-link active">Getting Started &amp; Intro</a>
-          <a href="#architecture-overview" class="docs-nav-link">Architecture &amp; Topology</a>
-          <a href="#system-prerequisites" class="docs-nav-link">System Prerequisites</a>
-
-          <div class="docs-nav-group-title">02 // Deployment</div>
-          <a href="#installation-guide" class="docs-nav-link">Installation &amp; Setup</a>
-          <a href="#configuration-options" class="docs-nav-link">Configuration Variables</a>
-          <a href="#container-deployment" class="docs-nav-link">Docker &amp; Kubernetes</a>
-
-          <div class="docs-nav-group-title">03 // Reference &amp; Specs</div>
-          <a href="#api-reference" class="docs-nav-link">API &amp; CLI Reference</a>
-          <a href="#cryptography-standards" class="docs-nav-link">Defensive Cryptography</a>
-          <a href="#troubleshooting-faq" class="docs-nav-link">Troubleshooting &amp; FAQ</a>
+          <div id="docs-sidebar-sections">
+            <!-- Populated dynamically from Supabase lab_documentation -->
+          </div>
         </aside>
 
         <!-- Center Main Documentation Content -->
-        <article class="docs-content-body">
-          <!-- Breadcrumbs -->
-          <nav class="breadcrumbs" aria-label="Documentation Breadcrumbs">
-            <a href="index.html">Build Lab</a>
-            <span>/</span>
-            <a href="documentation.html">Documentation</a>
-            <span>/</span>
-            <span id="doc-breadcrumb-system" style="color: #ffffff;">Zero-Trust Ingress Gateway</span>
-          </nav>
-
-          <h1 id="getting-started">Getting Started &amp; System Overview</h1>
-          <p>
-            Welcome to the official technical documentation for the <strong id="doc-system-name">Zero-Trust Core Banking Ingress Gateway</strong>. This high-assurance system is engineered to eliminate edge latency bottlenecks while enforcing hardware-attested zero-trust verification boundaries on enterprise network perimeters.
-          </p>
-
-          <div class="callout-box info">
-            <strong>Architecture Note:</strong> All network socket operations execute through asynchronous zero-copy eBPF filters. Ingress requests lacking valid Ed25519 cryptographic tokens are dropped at kernel ingress before socket buffer allocation.
-          </div>
-
-          <h2 id="architecture-overview">Logical Architecture &amp; Topologies</h2>
-          <p>
-            The gateway is architected as an asynchronous pipeline with strict isolation between the untrusted public network ingress, the hardware cryptographic verification engine, and the internal microservice mesh.
-          </p>
-          <pre><code>[ Client Request ]
-       │  (TLS 1.3 / mTLS Handshake)
-       ▼
-┌──────────────────────────────────────────────┐
-│  Linux eBPF Socket Filter Ingress Boundary    │
-│  - Dropping malformed SYN / invalid tokens   │
-└──────────────────────┬───────────────────────┘
-                       ▼
-┌──────────────────────────────────────────────┐
-│  Zero-Copy Tokio Asynchronous Core Runtime    │
-│  - Ed25519 Cryptographic Session Validation │
-│  - Dynamic Rate Limiting & Sliding Windows   │
-└──────────────────────┬───────────────────────┘
-                       ▼
-┌──────────────────────────────────────────────┐
-│  Hardware Security Module (HSM) Key Broker   │
-│  - Automated Key Rotation & Vault Sync       │
-└──────────────────────┬───────────────────────┘
-                       ▼
-       [ Internal Protected Service Mesh ]</code></pre>
-
-          <h2 id="system-prerequisites">System Prerequisites</h2>
-          <p>
-            Verify that your host operating environment satisfies the minimum kernel and hardware requirements before proceeding with installation:
-          </p>
-          <ul style="padding-left: 20px; margin-bottom: 1.5rem; font-size: 14px;">
-            <li><strong>Operating System:</strong> Linux Kernel 5.15+ (x86_64 or aarch64) with <code>CONFIG_BPF=y</code> and <code>CONFIG_BPF_SYSCALL=y</code> enabled.</li>
-            <li><strong>Compute:</strong> Minimum 4 vCPUs (dedicated cores recommended for sustained 40k+ RPS).</li>
-            <li><strong>Memory:</strong> Minimum 8 GB ECC RAM (16 GB recommended for high connection bursts).</li>
-            <li><strong>Network:</strong> 10 GbE network interface with SR-IOV or DPDK bypass support for high-throughput deployments.</li>
-          </ul>
-
-          <h2 id="installation-guide">Installation &amp; Setup</h2>
-          <p>
-            Deploy the signed distribution binary directly to your target bastion host or container image:
-          </p>
-          <pre><code># Download verified release package
-curl -O https://labs.greycircuit.tech/downloads/gct-gateway-linux-amd64.tar.gz
-
-# Verify cryptographic SHA-256 integrity hash
-sha256sum -c &lt;&lt;EOF
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  gct-gateway-linux-amd64.tar.gz
-EOF
-
-# Extract and install binary to system PATH
-tar -xzf gct-gateway-linux-amd64.tar.gz
-sudo install -m 0755 gct-gateway /usr/local/bin/gct-gateway
-
-# Verify runtime initialization
-gct-gateway --version</code></pre>
-
-          <h2 id="configuration-options">Configuration Variables</h2>
-          <p>
-            All runtime parameters can be passed via environment variables or specified in <code>/etc/gct/gateway.toml</code>:
-          </p>
-          <div class="specs-table-wrap">
-            <table class="specs-table">
-              <thead>
-                <tr>
-                  <th>Variable</th>
-                  <th>Default</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="spec-key">GCT_LISTEN_ADDR</td>
-                  <td class="font-mono">0.0.0.0:8443</td>
-                  <td>TLS ingress listening socket address.</td>
-                </tr>
-                <tr>
-                  <td class="spec-key">GCT_EBPF_ENABLED</td>
-                  <td class="font-mono">true</td>
-                  <td>Enable kernel-level socket filter packet drops.</td>
-                </tr>
-                <tr>
-                  <td class="spec-key">GCT_CIRCUIT_TRIP_MS</td>
-                  <td class="font-mono">5.0</td>
-                  <td>p99 latency threshold triggering upstream circuit breaker.</td>
-                </tr>
-                <tr>
-                  <td class="spec-key">GCT_TELEMETRY_ENDPOINT</td>
-                  <td class="font-mono">localhost:4317</td>
-                  <td>OpenTelemetry gRPC collector target.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2 id="troubleshooting-faq">Troubleshooting &amp; Operational FAQs</h2>
-          <div class="callout-box warning">
-            <strong>Socket Permission Error:</strong> If <code>gct-gateway</code> fails to attach eBPF probes with <code>EPERM</code>, verify that the binary has the <code>CAP_BPF</code> and <code>CAP_NET_ADMIN</code> capabilities:
-            <pre style="margin-top: 8px;"><code>sudo setcap cap_bpf,cap_net_admin+ep /usr/local/bin/gct-gateway</code></pre>
+        <article class="docs-content-body" id="docs-content-body">
+          <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin-top: 2rem;">
+            <h1 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Build Lab Documentation</h1>
+            <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Loading verified technical documentation from Build Lab registry...</p>
           </div>
         </article>
 
         <!-- Right Sidebar On-Page Table of Contents -->
-        <aside class="docs-toc-sidebar" aria-label="On this page">
+        <aside class="docs-toc-sidebar" id="docs-toc-sidebar" aria-label="On this page">
           <div class="docs-toc-title">On This Page</div>
-          <a href="#getting-started" class="docs-toc-link active">Getting Started</a>
-          <a href="#architecture-overview" class="docs-toc-link">Architecture &amp; Topologies</a>
-          <a href="#system-prerequisites" class="docs-toc-link">System Prerequisites</a>
-          <a href="#installation-guide" class="docs-toc-link">Installation &amp; Setup</a>
-          <a href="#configuration-options" class="docs-toc-link">Configuration Options</a>
-          <a href="#troubleshooting-faq" class="docs-toc-link">Troubleshooting &amp; FAQ</a>
+          <div id="docs-toc-links"></div>
         </aside>
       </div>
     </div>
@@ -296,37 +167,125 @@ gct-gateway --version</code></pre>
 
   <!-- Documentation Hydration & Scrollspy Script -->
   <script>
-    (() => {
+    (async () => {
       'use strict';
+
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const sanitize = (html) => window.DOMPurify ? window.DOMPurify.sanitize(html || '', {
+        ALLOWED_TAGS: ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'strong', 'em', 'b', 'i', 'u', 'blockquote', 'pre', 'code', 'ul', 'ol', 'li', 'hr', 'br', 'a', 'img', 'span', 'div', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
+        ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'target', 'rel', 'id']
+      }) : esc(html || '');
 
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('slug') || '';
-      const projects = window.__GCT_BUILD_LAB_DATA__?.projects || [];
       const picker = document.getElementById('docs-project-picker');
+      const bodyEl = document.getElementById('docs-content-body');
+      const sidebarSectionsEl = document.getElementById('docs-sidebar-sections');
+      const tocLinksEl = document.getElementById('docs-toc-links');
 
-      if (picker && projects.length > 0) {
-        picker.innerHTML = projects.map(p => `
-          <option value="${p.slug}" ${p.slug === slug ? 'selected' : ''}>${p.title}</option>
-        `).join('');
-
-        picker.addEventListener('change', (e) => {
-          window.location.search = `?slug=${encodeURIComponent(e.target.value)}`;
-        });
+      const cfg = window.__GCT_CONFIG__ || {};
+      let projects = [];
+      if (cfg.supabaseUrl && cfg.anonKey) {
+        try {
+          const res = await fetch(`${cfg.supabaseUrl}/rest/v1/lab_projects?status=eq.published&visibility=eq.true&order=sort_order.asc,published_at.desc`, {
+            headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) projects = data;
+          }
+        } catch (err) {
+          console.warn('[Build Lab Docs] Project query failed:', err.message);
+        }
       }
 
-      const activeProject = projects.find(p => p.slug === slug) || (slug ? null : projects[0]);
-      if (activeProject) {
-        document.title = `${activeProject.title} Documentation | Greycircuit Build Lab`;
-        document.getElementById('doc-breadcrumb-system').textContent = activeProject.title;
-        document.getElementById('doc-system-name').textContent = activeProject.title;
-      } else if (!slug || projects.length === 0) {
-        const body = document.querySelector('.docs-content-body');
-        if (body) {
-          body.innerHTML = `
+      if (picker) {
+        if (projects.length > 0) {
+          picker.innerHTML = projects.map(p => `<option value="${esc(p.slug)}" ${p.slug === slug ? 'selected' : ''}>${esc(p.title)}</option>`).join('');
+          picker.addEventListener('change', (e) => {
+            window.location.search = `?slug=${encodeURIComponent(e.target.value)}`;
+          });
+        } else {
+          picker.innerHTML = '<option value="">No published systems</option>';
+          picker.disabled = true;
+        }
+      }
+
+      const activeProject = projects.find(p => p.slug === slug) || (!slug ? projects[0] : null);
+      if (!activeProject) {
+        if (sidebarSectionsEl) sidebarSectionsEl.innerHTML = '<p class="text-muted font-mono" style="font-size: 11px;">No documentation sections published.</p>';
+        if (bodyEl) {
+          bodyEl.innerHTML = `
             <div class="empty-state-box font-jetbrains text-muted text-center py-5" style="padding: 3rem 1.5rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.02); margin-top: 2rem;">
-              <h2 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Build Lab Documentation</h2>
-              <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Technical documentation is published alongside verified engineering releases. Explore active projects in the catalogue.</p>
+              <h1 class="font-display text-white" style="font-size: 1.5rem; margin-bottom: 0.75rem;">Build Lab Documentation</h1>
+              <p style="font-size: 13px; color: #a3a3a3; max-width: 500px; margin: 0 auto 1.5rem;">Technical documentation is published alongside verified engineering systems. No published documentation matches this selection yet.</p>
               <a href="index.html" class="btn btn-secondary font-mono" style="font-size: 12px; text-decoration: none; display: inline-block; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff;">← Back to Project Catalogue</a>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      document.title = `${activeProject.title} Documentation | Greycircuit Build Lab`;
+      let docSections = [];
+      try {
+        const dRes = await fetch(`${cfg.supabaseUrl}/rest/v1/lab_documentation?project_id=eq.${encodeURIComponent(activeProject.id)}&order=sort_order.asc`, {
+          headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` }
+        });
+        if (dRes.ok) {
+          const dData = await dRes.json();
+          if (Array.isArray(dData)) docSections = dData;
+        }
+      } catch (err) {
+        console.warn('[Build Lab Docs] Section query failed:', err.message);
+      }
+
+      const breadcrumbs = `
+        <nav class="breadcrumbs" aria-label="Documentation Breadcrumbs">
+          <a href="index.html">Build Lab</a>
+          <span>/</span>
+          <a href="documentation.html">Documentation</a>
+          <span>/</span>
+          <span style="color: #ffffff;">${esc(activeProject.title)}</span>
+        </nav>
+      `;
+
+      if (docSections.length > 0) {
+        if (sidebarSectionsEl) {
+          sidebarSectionsEl.innerHTML = `<div class="docs-nav-group-title">Documentation Sections</div>` + docSections.map((sec, idx) => `
+            <a href="#${esc(sec.section_slug)}" class="docs-nav-link ${idx === 0 ? 'active' : ''}">${esc(sec.section_title)}</a>
+          `).join('');
+        }
+        if (tocLinksEl) {
+          tocLinksEl.innerHTML = docSections.map((sec, idx) => `
+            <a href="#${esc(sec.section_slug)}" class="docs-toc-link ${idx === 0 ? 'active' : ''}">${esc(sec.section_title)}</a>
+          `).join('');
+        }
+        if (bodyEl) {
+          bodyEl.innerHTML = breadcrumbs + `<h1>${esc(activeProject.title)}</h1>` + docSections.map(sec => `
+            <section id="${esc(sec.section_slug)}" style="margin-top: 2rem;">
+              <h2>${esc(sec.section_title)}</h2>
+              <div>${sanitize(sec.content_html)}</div>
+            </section>
+          `).join('');
+        }
+      } else {
+        if (sidebarSectionsEl) sidebarSectionsEl.innerHTML = '<a href="#overview" class="docs-nav-link active">System Overview</a>';
+        if (tocLinksEl) tocLinksEl.innerHTML = '<a href="#overview" class="docs-toc-link active">System Overview</a>';
+        const specsEntries = activeProject.technical_specs && typeof activeProject.technical_specs === 'object' ? Object.entries(activeProject.technical_specs) : [];
+        if (bodyEl) {
+          bodyEl.innerHTML = breadcrumbs + `
+            <h1 id="overview">${esc(activeProject.title)}</h1>
+            <p>${esc(activeProject.short_description || activeProject.tagline || '')}</p>
+            ${activeProject.full_overview ? `<div>${sanitize(activeProject.full_overview)}</div>` : ''}
+            ${specsEntries.length > 0 ? `
+              <h2>Technical Specifications</h2>
+              <div class="specs-table-wrap"><table class="specs-table"><tbody>
+                ${specsEntries.map(([k, v]) => `<tr><td class="spec-key">${esc(k)}</td><td class="font-mono">${esc(v)}</td></tr>`).join('')}
+              </tbody></table></div>
+            ` : ''}
+            <div style="margin-top: 2rem;">
+              <a href="release.html?slug=${encodeURIComponent(activeProject.slug)}" class="btn btn-outline">View Releases &amp; Changelogs &rarr;</a>
             </div>
           `;
         }
@@ -334,19 +293,14 @@ gct-gateway --version</code></pre>
 
       // Scrollspy active state for TOC
       const tocLinks = document.querySelectorAll('.docs-toc-link');
-      const sections = document.querySelectorAll('.docs-content-body h1[id], .docs-content-body h2[id]');
-
+      const sections = document.querySelectorAll('.docs-content-body section[id], .docs-content-body h1[id], .docs-content-body h2[id]');
       window.addEventListener('scroll', () => {
         let currentId = '';
         sections.forEach(s => {
-          const rect = s.getBoundingClientRect();
-          if (rect.top <= 120) currentId = s.id;
+          if (s.getBoundingClientRect().top <= 120) currentId = s.id;
         });
-
         if (currentId) {
-          tocLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-          });
+          tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`));
         }
       }, { passive: true });
     })();
